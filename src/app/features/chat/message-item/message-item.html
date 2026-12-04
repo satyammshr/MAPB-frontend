@@ -1,0 +1,26 @@
+<article class="message" [class.user]="isUser" [class.assistant]="!isUser">
+  <div class="message-avatar">{{ isUser ? 'You' : 'MAPB' }}</div>
+  <div class="message-body">
+    @if (isUser) {
+      <div class="message-content user-content">{{ message().content }}</div>
+    } @else {
+      <app-markdown [content]="message().content"></app-markdown>
+    }
+    <div class="message-meta">
+      @if (!isUser && (message().providerName || message().modelId)) {
+        <span class="meta-item">{{ message().providerName }} / {{ message().modelId }}</span>
+      }
+      @if (!isUser && formatTokens(message())) {
+        <span class="meta-item">{{ formatTokens(message()) }}</span>
+      }
+      @if (!isUser) {
+        <button type="button" class="meta-button" (click)="copyContent()">
+          {{ copied() ? 'Copied' : 'Copy' }}
+        </button>
+        @if (canRegenerate()) {
+          <button type="button" class="meta-button" (click)="regenerate.emit()">Regenerate</button>
+        }
+      }
+    </div>
+  </div>
+</article>

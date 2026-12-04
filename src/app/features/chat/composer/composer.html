@@ -1,0 +1,20 @@
+<div class="composer">
+  <textarea
+    class="composer-input"
+    rows="1"
+    placeholder="Message MAPB"
+    [value]="text()"
+    [disabled]="disabled()"
+    (input)="text.set($any($event.target).value)"
+    (keydown)="onKeydown($event)"
+  ></textarea>
+  <div class="composer-actions">
+    @if (sending()) {
+      <button type="button" class="btn btn-danger" (click)="stop.emit()">Stop</button>
+    } @else {
+      <button type="button" class="btn btn-primary" [disabled]="disabled() || !text().trim()" (click)="submit()">
+        Send
+      </button>
+    }
+  </div>
+</div>

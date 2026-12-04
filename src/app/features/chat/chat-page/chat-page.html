@@ -1,0 +1,31 @@
+<div class="chat-page">
+  <app-sidebar
+    [conversations]="conversations()"
+    [selectedId]="selectedConversationId()"
+    [search]="search()"
+    [theme]="themeService.theme()"
+    (select)="selectConversation($event)"
+    (newChat)="newChat()"
+    (deleteConversation)="deleteConversation($event)"
+    (searchChange)="onSearchChange($event)"
+    (toggleTheme)="onToggleTheme()"
+  ></app-sidebar>
+
+  <app-chat-view
+    [messages]="messages()"
+    [sending]="sending()"
+    [providers]="providers()"
+    [currentProvider]="currentProvider()"
+    [currentModel]="currentModel()"
+    [autoRoute]="autoRoute()"
+    [error]="error()"
+    [activeProvider]="activeProvider()"
+    [activeModel]="activeModel()"
+    (providerChange)="onProviderChange($event)"
+    (modelChange)="onModelChange($event)"
+    (autoRouteChange)="onAutoRouteChange($event)"
+    (send)="sendMessage($event)"
+    (stop)="stopGeneration()"
+    (regenerate)="regenerate()"
+  ></app-chat-view>
+</div>

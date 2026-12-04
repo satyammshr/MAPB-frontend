@@ -1,0 +1,62 @@
+<section class="providers-page">
+  <header class="page-header">
+    <div>
+      <a class="back-link" routerLink="/">← Back to chat</a>
+      <h1>Providers & Usage</h1>
+      <p>Total estimated tokens: {{ totalTokens() | number }}</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="load()" [disabled]="loading()">Refresh</button>
+  </header>
+
+  @if (error()) {
+    <div class="error-banner">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading">Loading providers…</div>
+  } @else {
+    <div class="provider-grid">
+      @for (provider of providers(); track provider.providerName) {
+        <app-provider-card [provider]="provider" (refresh)="load()"></app-provider-card>
+      }
+    </div>
+
+    <section class="history-section">
+      <h2>Routing history</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Provider</th>
+              <th>Model</th>
+              <th>Status</th>
+              <th>Latency</th>
+              <th>Tokens</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of routingHistory(); track item.id) {
+              <tr>
+                <td>{{ item.createdAt | date:'short' }}</td>
+                <td>{{ item.providerName }}</td>
+                <td>{{ item.modelId }}</td>
+                <td>
+                  <span class="status" [class.status-ok]="item.status === 'SUCCESS'" [class.status-fail]="item.status !== 'SUCCESS'">
+                    {{ item.status }}
+                  </span>
+                </td>
+                <td>{{ item.latencyMs ?? '-' }} ms</td>
+                <td>{{ item.totalTokens ?? '-' }}</td>
+                <td>{{ item.reason || '-' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="empty-cell">No routing history yet</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</section>

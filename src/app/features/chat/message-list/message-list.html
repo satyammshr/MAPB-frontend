@@ -1,0 +1,19 @@
+<div class="message-list">
+  @if (messages().length === 0) {
+    <div class="empty-state">
+      <h2>How can I help you today?</h2>
+      <p>Start a conversation and MAPB will route your request to an available AI provider.</p>
+    </div>
+  } @else {
+    @for (message of messages(); track message.id; let i = $index) {
+      <app-message-item
+        [message]="message"
+        [canRegenerate]="!sending() && isLastAssistant(i)"
+        (regenerate)="regenerate.emit(message)"
+      ></app-message-item>
+    }
+    @if (sending() && messages()[messages().length - 1]?.content) {
+      <div class="streaming-indicator">Generating…</div>
+    }
+  }
+</div>

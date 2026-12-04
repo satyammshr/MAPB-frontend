@@ -1,0 +1,25 @@
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem;
+}
+
+.empty-state h2 {
+  color: var(--text);
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.streaming-indicator {
+  padding: 0 1.25rem 0.75rem 4.1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}

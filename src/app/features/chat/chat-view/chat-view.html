@@ -1,0 +1,40 @@
+<section class="chat-view">
+  <header class="chat-header">
+    <div class="chat-title">MAPB Chat</div>
+    <div class="chat-controls">
+      @if (activeRouteLabel()) {
+        <span class="active-route">{{ activeRouteLabel() }}</span>
+      }
+      <label class="control">
+        <span>Auto route</span>
+        <input type="checkbox" [checked]="autoRoute()" (change)="onAutoRouteChange($event)" />
+      </label>
+      <label class="control">
+        <span>Provider</span>
+        <select [value]="currentProvider()" (change)="onProviderChange($event)" [disabled]="autoRoute()">
+          <option value="">Auto</option>
+          @for (provider of availableProviders(); track provider.providerName) {
+            <option [value]="provider.providerName">{{ provider.displayName }}</option>
+          }
+        </select>
+      </label>
+      <label class="control">
+        <span>Model</span>
+        <select [value]="currentModel()" (change)="onModelChange($event)" [disabled]="autoRoute() || !currentProvider()">
+          <option value="">Auto</option>
+          @for (model of modelsForProvider(currentProvider()); track model.modelId) {
+            <option [value]="model.modelId">{{ model.displayName }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="error-banner">{{ error() }}</div>
+  }
+
+  <app-message-list [messages]="messages()" [sending]="sending()" (regenerate)="regenerate.emit($event)"></app-message-list>
+
+  <app-composer [sending]="sending()" (send)="send.emit($event)" (stop)="stop.emit()"></app-composer>
+</section>

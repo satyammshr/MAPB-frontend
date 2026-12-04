@@ -1,0 +1,46 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MAPB</span>
+    </div>
+    <button type="button" class="icon-button" (click)="toggleTheme.emit()" [title]="theme() === 'dark' ? 'Light theme' : 'Dark theme'">
+      {{ theme() === 'dark' ? '☀' : '☾' }}
+    </button>
+  </div>
+
+  <button type="button" class="new-chat" (click)="newChat.emit()">+ New chat</button>
+
+  <input
+    class="search"
+    type="search"
+    placeholder="Search conversations"
+    [value]="search()"
+    (input)="onSearchInput($event)"
+  />
+
+  <nav class="conversation-list">
+    @for (conversation of conversations(); track conversation.id) {
+      <div class="conversation-item" [class.active]="selectedId() === conversation.id">
+        <button type="button" class="conversation-button" (click)="select.emit(conversation.id)">
+          <span class="conversation-title">{{ conversation.title }}</span>
+          <span class="conversation-date">{{ conversation.updatedAt | date:'short' }}</span>
+        </button>
+        <button
+          type="button"
+          class="delete-button"
+          title="Delete conversation"
+          (click)="deleteConversation.emit(conversation.id); $event.stopPropagation()"
+        >
+          ×
+        </button>
+      </div>
+    } @empty {
+      <div class="no-conversations">No conversations yet</div>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <a class="nav-link" routerLink="/providers" routerLinkActive="active">Providers</a>
+  </div>
+</aside>

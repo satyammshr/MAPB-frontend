@@ -1,0 +1,71 @@
+<article class="provider-card">
+  <header class="provider-header">
+    <div>
+      <h3>{{ provider().displayName }}</h3>
+      <div class="provider-subtitle">{{ provider().providerName }}</div>
+    </div>
+    <div class="provider-badges">
+      <span class="badge" [class.badge-up]="provider().healthStatus === 'UP' || provider().healthStatus === 'VALID'" [class.badge-down]="provider().healthStatus === 'DOWN' || provider().healthStatus === 'INVALID'">
+        {{ provider().healthStatus || 'UNKNOWN' }}
+      </span>
+      <span class="badge">{{ provider().enabled ? 'Enabled' : 'Disabled' }}</span>
+      <span class="badge">{{ provider().hasApiKey ? provider().maskedApiKey : 'No API key' }}</span>
+    </div>
+  </header>
+
+  <div class="provider-stats">
+    <span>{{ provider().totalTokens | number }} tokens</span>
+    <span>{{ provider().requestCount | number }} requests</span>
+    @if (provider().lastHealthCheckAt) {
+      <span>Checked {{ provider().lastHealthCheckAt | date:'short' }}</span>
+    }
+  </div>
+  @if (provider().lastError) {
+    <div class="provider-error">{{ provider().lastError }}</div>
+  }
+
+  <div class="provider-form">
+    <label class="field">
+      <span>API key</span>
+      <input type="password" [(ngModel)]="apiKey" placeholder="Leave blank to keep existing key" />
+    </label>
+    <label class="field">
+      <span>Base URL</span>
+      <input type="text" [(ngModel)]="baseUrl" placeholder="Provider default" />
+    </label>
+    <label class="field field-small">
+      <span>Priority</span>
+      <input type="number" [(ngModel)]="priority" min="0" />
+    </label>
+    <label class="field field-toggle">
+      <span>Enabled</span>
+      <input type="checkbox" [(ngModel)]="enabled" />
+    </label>
+  </div>
+
+  <div class="provider-actions">
+    <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="save()">Save</button>
+    <button type="button" class="btn" [disabled]="busy()" (click)="validate()">Validate</button>
+    <button type="button" class="btn" [disabled]="busy()" (click)="checkHealth()">Health</button>
+    <button type="button" class="btn" [disabled]="busy()" (click)="discoverModels()">Discover models</button>
+  </div>
+
+  @if (status()) {
+    <div class="provider-status">{{ status() }}</div>
+  }
+
+  @if (provider().models.length > 0) {
+    <div class="model-list">
+      @for (model of provider().models; track model.modelId) {
+        <div class="model-item">
+          <span class="model-name">{{ model.displayName }}</span>
+          <span class="model-id">{{ model.modelId }}</span>
+          @if (model.contextWindow) {
+            <span class="model-context">{{ model.contextWindow | number }} ctx</span>
+          }
+          <span class="badge" [class.badge-down]="!model.enabled">{{ model.enabled ? 'Enabled' : 'Disabled' }}</span>
+        </div>
+      }
+    </div>
+  }
+</article>
